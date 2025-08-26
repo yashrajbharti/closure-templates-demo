@@ -1,0 +1,15 @@
+{
+    "name": "soy-button-demo",
+    "version": "1.0.0",
+    "description": "Google Closure Templates (Soy) button demo",
+    "main": "index.html",
+    "scripts": {
+        "build": "./build.sh",
+        "compile": "java -cp soy-with-deps.jar com.google.template.soy.SoyToJsSrcCompiler --outputPathFormat build/{INPUT_FILE_NAME_NO_EXT}.js --srcs button.soy",
+        "serve": "python3 -m http.server 8000",
+        "dev": "npm run build && npm run serve"
+    },
+    "dependencies": {
+        "google-closure-templates": "^20190311.0.7"
+    }
+}

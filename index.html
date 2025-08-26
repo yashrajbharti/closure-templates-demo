@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Soy Button Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 40px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: 0;
+            cursor: pointer;
+            font-size: 14px;
+            background: #1a73e8;
+            color: white;
+        }
+
+        .btn:hover {
+            background: #1557b0;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="buttonContainer"></div>
+
+    <script>
+        // Setup namespaces and minimal Soy runtime
+        var my = my || {};
+        my.templates = my.templates || {};
+
+        var goog = {
+            DEBUG: true,
+            provide: function () { },
+            require: function () { }
+        };
+
+        var soydata = {
+            VERY_UNSAFE: {
+                ordainSanitizedHtml: function (html) {
+                    return { toString: function () { return html; } };
+                }
+            }
+        };
+
+        var soy = { $$debugSoyTemplateInfo: false };
+    </script>
+
+    <script src="build/simple-button.js"></script>
+
+    <script>
+        // Render button
+        var container = document.getElementById('buttonContainer');
+        container.innerHTML = my.templates.button().toString();
+
+        // Add click handler
+        document.getElementById('myButton').addEventListener('click', function () {
+            alert('Button clicked!');
+        });
+    </script>
+</body>
+
+</html>
